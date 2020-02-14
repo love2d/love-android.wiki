@@ -1,0 +1,27 @@
+What's the difference between regular and "embed"-suffix APK?
+-----
+
+The regular APK is complete-featured APK which you can install directly into your phone. It can load games from `*.love` files (may not work depending on file manager) and from `/sdcard/lovegame` folder. The "embed" APK, on the other hand, only able to load games inside the APK's `assets/game.love`, which makes it suitable to package game with [APKTool](https://love2d.org/wiki/Game_Distribution/APKTool) method.
+
+Note: You can't install "embed"-suffix APK as-is because it's unsigned.
+
+How can I start a .love file from my desktop machine?
+-----
+
+Say you have the file ```superawesomegame.love``` that you want to test using LÖVE for Android, your Android device is connected to your desktop machine, and you have adb properly installed.
+
+You can copy the game to the device using
+
+```adb push superawesomegame.love /sdcard/superawesomegame.love```
+
+And run the game with
+
+```adb shell am start -S -n "org.love2d.android/.GameActivity" -d "file:///sdcard/superawesomegame.love```
+
+I can't start audio recording/love.audio.getRecordingDevices() is empty. Why?
+-----
+
+1. You may downloaded the APK from Play Store. In this case, microphone recording is disabled due to various reasons.
+2. You haven't granted the app microphone permission.
+
+If you still can't start recording, this forum post may be worth to check out: https://love2d.org/forums/viewtopic.php?f=4&t=88151&p=231799#p231799
