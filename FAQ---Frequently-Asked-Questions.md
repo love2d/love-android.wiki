@@ -25,3 +25,23 @@ I can't start audio recording/love.audio.getRecordingDevices() is empty. Why?
 2. You haven't granted the app microphone permission.
 
 If you still can't start recording, this forum post may be worth to check out: https://love2d.org/forums/viewtopic.php?f=4&t=88151&p=231799#p231799
+
+How to change screen orientation to portrait?
+-----
+Specify portrait screen dimensions in `love.conf` or in `love.window.set/updateMode`. Examples
+
+```lua
+-- love.conf way
+function love.conf(t)
+    t.window.width = 1080
+    t.window.height = 1920
+end
+
+-- love.window.setMode way
+love.window.setMode(1080, 1920, settings}
+
+-- love.window.updateMode way
+love.window.updateMode(1080, 1920)
+```
+
+The screen resolution are arbitrary as long as it's portait.
