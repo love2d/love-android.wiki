@@ -45,3 +45,8 @@ love.window.updateMode(1080, 1920)
 ```
 
 The screen resolution are arbitrary as long as it's portait.
+
+Why I can't run .love files from my phone?
+-----
+
+Android file association since Nougat is completely broken. There's no way to fix that currently except by Android itself. Sorry.
