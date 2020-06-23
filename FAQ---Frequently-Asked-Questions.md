@@ -54,4 +54,4 @@ Android file association since Nougat is completely broken. There's no way to fi
 How to prevent my game rotate freely in any orientation?
 -----
 
-Set `t.window.resize = false` in your `love.conf`.
+Set `t.window.resizable = false` in your `love.conf`.
