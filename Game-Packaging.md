@@ -19,7 +19,7 @@ For set up instructions see:
 How to package the apk with your own LÖVE game
 -----
 
-Create a folder named assets in `app/src/main` of the root of the `love-android-sdl2` repository and place your game in it; you can use the shell (Windows user should use `copy` instead of `cp`): 
+Create a folder named assets in `app/src/main` of the root of the `love-android` repository and place your game in it; you can use the shell (Windows user should use `copy` instead of `cp`): 
 
 ```
 cd app/src/main
