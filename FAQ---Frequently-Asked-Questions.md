@@ -1,7 +1,7 @@
 What's the difference between regular and "embed"-suffix APK?
 -----
 
-The regular APK is complete-featured APK which you can install directly into your phone. It can load games from `*.love` files (may not work depending on file manager) and from `/sdcard/lovegame` folder. The "embed" APK, on the other hand, only able to load games inside the APK's `assets/game.love`, which makes it suitable to package game with [APKTool](https://love2d.org/wiki/Game_Distribution/APKTool) method.
+The regular APK is complete-featured APK which you can install directly into your phone. It can load games from `*.love` files (may not work depending on file manager) and from `/sdcard/lovegame` (or `/sdcard/Android/data/org.love2d.android/files/games/lovegame`) folder. The "embed" APK, on the other hand, only able to load games inside the APK's `assets/game.love`, which makes it suitable to package game with [APKTool](https://love2d.org/wiki/Game_Distribution/APKTool) method.
 
 Note: You can't install "embed"-suffix APK as-is because it's unsigned.
 
