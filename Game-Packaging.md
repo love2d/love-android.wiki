@@ -9,6 +9,7 @@ This documentation entails game packaging:
 * [How to change the version](#how-to-change-the-version)
 * [How to change the name](#how-to-change-the-name)
 * [How to change the icon](#how-to-change-the-icon)
+* [How to create Android Application Bundle](#how-to-create-android-application-bundle)
 
 For set up instructions see:
 
@@ -29,9 +30,9 @@ cp path/to/your/game/foo.love assets/game.love
 
 **Note**: your game file **must** be called `game.love` for the application to find it.
 
-Use **Gradle** to deploy: `gradlew assembleEmbed`
+Use **Gradle** to deploy: `gradlew assembleEmbed` (APK) or `gradlew bundleEmbed` (AAB)
 
-You should now have an APK that should run on your device located at `app/build/outputs/embed`.
+You should now have an APK/AAB that should run on your device located at `app/build/outputs/(apk|bundle)/embed(Release)`.
 
 How to give your package a unique name
 -----
@@ -88,7 +89,7 @@ index 0fe2ee07..1338f16f 100644
      }
 ```
 
-**Note**: For every version you released, down to patch releases of your game, increment the `versionCode` by 1!
+**Note**: For every version you released, including patch releases of your game, increment the `versionCode` by 1!
 
 **Then re-deploy.**
 
@@ -148,8 +149,6 @@ index 263a4429..7fd39629 100644
 How to change the icon
 -----
 
-**Notice**: This may change when Adaptive Icon support is added. See https://github.com/love2d/love-android/pull/192
-
 Simply replace the following images in the `res` folder with PNG's of the same size:
 
 * `drawable-hdpi/love.png` (72x72)
@@ -165,3 +164,8 @@ Here is an example set:
 ![drawable-mdpi](http://i.imgur.com/YSVeX5r.png)
 
 **Then re-deploy.**
+
+How to create Android Application Bundle
+-----
+
+Instead of running `gradlew assembleEmbedRelease`, run `gradlew bundleEmbedRelease`.
