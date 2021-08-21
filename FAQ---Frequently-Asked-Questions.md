@@ -46,7 +46,7 @@ love.window.updateMode(1080, 1920)
 
 The screen resolution are arbitrary as long as it's portait.
 
-**Note**: Changing screen orientation at `love.conf` doesn't work if you have `t.window.fullscreen = true` set. A workaround exist as described in https://github.com/love2d/love-android/issues/196#issuecomment-714543560
+**Note**: Prior to 11.4, changing screen orientation at `love.conf` doesn't work if you have `t.window.fullscreen = true` set. A workaround exist as described in https://github.com/love2d/love-android/issues/196#issuecomment-714543560
 
 Why I can't run .love files from my phone?
 -----
