@@ -62,3 +62,36 @@ Why JIT is disabled by default?
 -----
 
 This is due to Android memory allocator and LuaJIT. See https://github.com/LuaJIT/LuaJIT/issues/285#issuecomment-666908417
+
+What's "experimental fusing" method?
+-----
+
+It's the new, more efficient way to package your game for Android. Previously, you have to put `game.love` into the `assets` folder (either in APK or in the Android project), which may be problematic in certain situations. With the old packaging, the structure will look like this:
+
+```
+love-android
+├ app
+| └ src
+|   └ embed
+|     └ assets
+|       └ game.love
+├ love
+| (more stuff)
+```
+
+With the new packaging, it will be look like this:
+
+```
+love-android
+├ app
+| └ src
+|   └ embed
+|     └ assets
+|       ├ main.lua
+|       ├ conf.lua
+|       | (the rest of your game here)
+├ love
+| (more stuff)
+```
+
+In short, instead of placing packaged game.love into the assets folder, place the whole game there instead.
