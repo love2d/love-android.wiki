@@ -20,19 +20,30 @@ For set up instructions see:
 How to package the apk with your own LÖVE game
 -----
 
-Create a folder named assets in `app/src/main` of the root of the `love-android` repository and place your game in it; you can use the shell (Windows user should use `copy` instead of `cp`): 
+Create a folder named assets in `app/src/embed` of the root of the `love-android` repository and place your game in it:
 
 ```
-cd app/src/main
-mkdir assets
-cp path/to/your/game/foo.love assets/game.love
+$ cd app/src/embed
+$ mkdir assets
+$ cp -R path/to/your/game assets/
 ```
 
-**Note**: your game file **must** be called `game.love` for the application to find it.
+For Windows, use this instead
 
-Use **Gradle** to deploy: `gradlew assembleEmbed` (APK) or `gradlew bundleEmbed` (AAB)
+```
+>cd app\src\embed
+>mkdir assets
+>xcopy path\to\game assets\ /s /e /y
+```
 
-You should now have an APK/AAB that should run on your device located at `app/build/outputs/(apk|bundle)/embed(Release)`.
+Before deploying, you must know if your game uses microphone or not. If your game uses microphone, you need to add `Record` to the build script. Otherwise you need to add `NoRecord`.
+
+To deploy with microphone permission: `gradlew assembleEmbedRecord` (APK)
+To deploy without microphone permission: `gradlew assembleEmbedNoRecord` (APK)
+
+You can append `Debug` or `Release` if needed. From now on, the build is referred as `gradlew assembleEmbed<record?>`.
+
+You should now have an APK that should run on your device located at `app/build/outputs/apk/embed<record?>(Debug|Release)`. The `Release` APK is not signed, thus you need to sign it manually.
 
 How to give your package a unique name
 -----
@@ -49,14 +60,14 @@ index 0fe2ee07..44fcdf9b 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,7 +5,7 @@ android {
-     buildToolsVersion '30.0.2'
+     buildToolsVersion '31.0.0'
      ndkVersion '21.3.6528147'
      defaultConfig {
 -        applicationId "org.love2d.android"
 +        applicationId "com.josefnpat.loveburgers"
-         versionCode 29
-         versionName "11.3a"
-         minSdkVersion 14
+         versionCode 30
+         versionName "11.4"
+         minSdkVersion 16
 ```
 
 **Then re-deploy.**
@@ -64,9 +75,9 @@ index 0fe2ee07..44fcdf9b 100644
 How to change the version
 -----
 
-`love-android` defaults to it's current version of the love engine: `11.3`
+`love-android` defaults to it's current version of the love engine: `11.4`
 
-Therefore I would suggest when deploying, append your game name and version to the end like this: `11.3-loveburgers-v0.1`  
+Therefore I would suggest when deploying, append your game name and version to the end like this: `11.4-loveburgers-v0.1`  
 Or if your project has its own semantic versioning (say version `0.1`): `0.1`
 
 With this in mind, update the `app/build.gradle` section named `versionName`. This is what a `diff` might look like:
@@ -80,12 +91,12 @@ index 0fe2ee07..1338f16f 100644
      ndkVersion '21.3.6528147'
      defaultConfig {
          applicationId "org.love2d.android"
--        versionCode 29
--        versionName "11.3a"
+-        versionCode 30
+-        versionName "11.4"
 +        versionCode 1
 +        versionName "0.1"
-         minSdkVersion 14
-         targetSdkVersion 30
+         minSdkVersion 16
+         targetSdkVersion 31
      }
 ```
 
@@ -96,7 +107,7 @@ index 0fe2ee07..1338f16f 100644
 How to change the name
 -----
 
-You will have to update `app/src/embed/AndroidManifest.xml`. For this, you will need two strings:
+You will have to update `app/src/main/AndroidManifest.xml`. For this, you will need two strings:
 
 **A string that will show when:**
 
@@ -105,7 +116,7 @@ You will have to update `app/src/embed/AndroidManifest.xml`. For this, you will 
 
 e.g. `LoveBurgers 0.1`
 
-This string can be found under application[android:label].
+This string can be found under `application[android:label]`.
 
 **A string that will show when:**
 
@@ -115,7 +126,7 @@ This string can be found under application[android:label].
 
 e.g. `LoveBurgers`
 
-This string can be found under application activity[android:label].
+This string can be found under `application activity[android:label]`.
 
 For both of these strings, this is what a diff could look like:
 
@@ -124,16 +135,20 @@ diff --git a/app/src/embed/AndroidManifest.xml b/app/src/embed/AndroidManifest.x
 index 263a4429..7fd39629 100644
 --- a/app/src/embed/AndroidManifest.xml
 +++ b/app/src/embed/AndroidManifest.xml
-@@ -10,13 +10,13 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 21f0e4ad..e8868692 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -25,13 +25,13 @@
    <application
        android:allowBackup="true"
        android:icon="@drawable/love"
 -      android:label="LÖVE for Android"
 +      android:label="LoveBurgers 0.1"
-       android:usesCleartextTraffic="true"
-          tools:node="replace" >
-       <activity
+       android:usesCleartextTraffic="true" >
+     <activity
          android:name="org.love2d.android.GameActivity"
+         android:exported="true"
          android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
 -        android:label="LÖVE for Android"
 +        android:label="LoveBurgers"
@@ -142,19 +157,20 @@ index 263a4429..7fd39629 100644
          android:resizeableActivity="false"
 ```
 
-**Note**: It's normally unnecessary to modify activity[android:name] unless you have special needs.
+**Note**: It's normally unnecessary to modify `activity[android:name]` unless you have special needs.
 
 **Then re-deploy.**
 
 How to change the icon
 -----
 
-Simply replace the following images in the `res` folder with PNG's of the same size:
+Simply replace the following images in the `app/src/main/res` folder with PNG's of the same size:
 
 * `drawable-hdpi/love.png` (72x72)
-* `drawable-mdpi/love.png` (42x42)
+* `drawable-mdpi/love.png` (48x48)
 * `drawable-xhdpi/love.png` (96x96)
 * `drawable-xxhdpi/love.png` (144x144)
+* `drawable-xxxhdpi/love.png` (192x192)
 
 Here is an example set:
 
@@ -168,4 +184,4 @@ Here is an example set:
 How to create Android Application Bundle
 -----
 
-Instead of running `gradlew assembleEmbedRelease`, run `gradlew bundleEmbedRelease`.
+Instead of running `gradlew assembleEmbed<record?>Release`, run `gradlew bundleEmbed<record?>Release`. The AAB can be found in `app/bundle/embed<record?>Release`
