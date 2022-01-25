@@ -184,4 +184,4 @@ Here is an example set:
 How to create Android Application Bundle
 -----
 
-Instead of running `gradlew assembleEmbed<record?>Release`, run `gradlew bundleEmbed<record?>Release`. The AAB can be found in `app/bundle/embed<record?>Release`
+Instead of running `gradlew assembleEmbed<record?>Release`, run `gradlew bundleEmbed<record?>Release`. The AAB can be found in `app/build/outputs/bundle/embed<record?>Release`
