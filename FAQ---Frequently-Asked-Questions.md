@@ -21,7 +21,7 @@ And run the game with
 I can't start audio recording/love.audio.getRecordingDevices() is empty. Why?
 -----
 
-1. You may downloaded the APK from Play Store. In this case, microphone recording is disabled due to various reasons.
+1. You may downloaded the APK from Play Store. In this case, microphone recording is disabled due to Play Store policy reasons.
 2. You haven't granted the app microphone permission.
 
 If you still can't start recording, this forum post may be worth to check out: https://love2d.org/forums/viewtopic.php?f=4&t=88151&p=231799#p231799
