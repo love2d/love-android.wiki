@@ -51,7 +51,7 @@ The screen resolution are arbitrary as long as it's portait.
 Why I can't run .love files from my phone?
 -----
 
-Android file association since Nougat is completely broken. Unfortunately there's no way to fix this. Sorry.
+Android file association since Nougat is completely broken. Maybe try using other file manager. Unfortunately there's no way to fix this. Sorry.
 
 How to prevent my game change orientation?
 -----
