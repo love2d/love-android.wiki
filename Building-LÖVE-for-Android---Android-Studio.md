@@ -12,7 +12,7 @@ Open up the SDK Manager (under configure) and check (if not already checked) the
 
 Under SDK Platforms:
 
-* Android 11.0 [API 30]
+* Android 12 [API 31]
 
 Under SDK Tools:
 
@@ -22,6 +22,8 @@ Under SDK Tools:
 * NDK, specifically version 21.3.6528147
 
 **Note**: If you're building for LÖVE 0.10.2, you may have to use older Android Studio and use NDK r14b as their build scripts haven't updated for latest NDK.
+
+**Note**: If there's discrepancy between SDK/NDK version listed between this wiki, the readme, and LÖVE Wiki, then the highest SDK/NDK version applies!
 
 Go ahead and apply, and it will take some time to download these packages.
 
