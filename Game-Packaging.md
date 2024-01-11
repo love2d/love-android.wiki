@@ -45,121 +45,45 @@ You can append `Debug` or `Release` if needed. From now on, the build is referre
 
 You should now have an APK that should run on your device located at `app/build/outputs/apk/embed<record?>(Debug|Release)`. The `Release` APK is not signed, thus you need to sign it manually.
 
-How to give your package a unique name
+How to change the application ID, the version, and the application name
 -----
 
-This will prevent the app from overwriting any apk that was installed with the same package name.
+> [!NOTE]  
+> Application ID must be unique to your application and unique everywhere.
 
-Change the package name in `app/build.gradle`
-
-A `diff` might look like this for example:
-
-```diff
-diff --git a/app/build.gradle b/app/build.gradle
-index 0fe2ee07..44fcdf9b 100644
---- a/app/build.gradle
-+++ b/app/build.gradle
-@@ -5,7 +5,7 @@ android {
-     buildToolsVersion '31.0.0'
-     ndkVersion '21.3.6528147'
-     defaultConfig {
--        applicationId "org.love2d.android"
-+        applicationId "com.josefnpat.loveburgers"
-         versionCode 30
-         versionName "11.4"
-         minSdkVersion 16
-```
-
-**Then re-deploy.**
-
-How to change the version
------
-
-`love-android` defaults to it's current version of the love engine: `11.4`
-
-Therefore I would suggest when deploying, append your game name and version to the end like this: `11.4-loveburgers-v0.1`  
-Or if your project has its own semantic versioning (say version `0.1`): `0.1`
-
-With this in mind, update the `app/build.gradle` section named `versionName`. This is what a `diff` might look like:
+Open `gradle.properties` and modify as needed. A `diff` might look like this for example
 
 ```diff
-diff --git a/app/build.gradle b/app/build.gradle
-index 0fe2ee07..1338f16f 100644
---- a/app/build.gradle
-+++ b/app/build.gradle
-@@ -6,8 +6,8 @@ android {
-     ndkVersion '21.3.6528147'
-     defaultConfig {
-         applicationId "org.love2d.android"
--        versionCode 30
--        versionName "11.4"
-+        versionCode 1
-+        versionName "0.1"
-         minSdkVersion 16
-         targetSdkVersion 31
-     }
+diff --git a/gradle.properties b/gradle.properties
+index 02aa6ca7..8914ad77 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -3,13 +3,13 @@
+ # * Use `app.name` if your app name doesn't contain any non-ANSI characters.
+ # * Otherwise, convert your app name to UTF-8 byte array, comma delimited, and put
+ #   it in `app.name_byte_array`
+-#app.name=LÖVE for Android
+-app.name_byte_array=76,195,150,86,69,32,102,111,114,32,65,110,100,114,111,105,100
++app.name=LoveBurgers 0.1
++#app.name_byte_array=76,195,150,86,69,32,102,111,114,32,65,110,100,114,111,105,100
+ 
+ app.application_id=org.love2d.android
+ app.orientation=landscape
+-app.version_code=32
+-app.version_name=11.5a
++app.version_code=1
++app.version_name=0.1
+ 
+ # No need to modify anything past this line!
+ android.enableJetifier=false
 ```
 
-**Note**: For every version you released, including patch releases of your game, increment the `versionCode` by 1!
+* `app.name` or `app.name_byte_array` is for your application display name in launcher. Due to limitation to `gradle.properties` file, if your application name contains non-ANSI characters, you must use the `app.name_byte_array`, otherwise use `app.name`. Only one of them must be defined, not both.
+* `app.application_id` is your game application ID.
+* `app.version_code` is your game version code. Increasing this number renders means a new update to existing application (and prevents downgrading). This means, for every version you released, (major, minor, and patch releases), increment the `app.version_code` by 1.
+* `app.version_name` is your game displayed version. This should be human-readable unlike above. It's recommended to use your own semantic versioning (in this example, to `0.1`).
 
-**Then re-deploy.**
-
-How to change the name
------
-
-You will have to update `app/src/main/AndroidManifest.xml`. For this, you will need two strings:
-
-**A string that will show when:**
-
-* You are installing it
-* Are looking at the app info
-
-e.g. `LoveBurgers 0.1`
-
-This string can be found under `application[android:label]`.
-
-**A string that will show when:**
-
-* You view it in the task manager.
-* You are presented with an icon with the text under it.
-* You view it in the applications manager.
-
-e.g. `LoveBurgers`
-
-This string can be found under `application activity[android:label]`.
-
-For both of these strings, this is what a diff could look like:
-
-```diff
-diff --git a/app/src/embed/AndroidManifest.xml b/app/src/embed/AndroidManifest.xml
-index 263a4429..7fd39629 100644
---- a/app/src/embed/AndroidManifest.xml
-+++ b/app/src/embed/AndroidManifest.xml
-diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index 21f0e4ad..e8868692 100644
---- a/app/src/main/AndroidManifest.xml
-+++ b/app/src/main/AndroidManifest.xml
-@@ -25,13 +25,13 @@
-   <application
-       android:allowBackup="true"
-       android:icon="@drawable/love"
--      android:label="LÖVE for Android"
-+      android:label="LoveBurgers 0.1"
-       android:usesCleartextTraffic="true" >
-     <activity
-         android:name="org.love2d.android.GameActivity"
-         android:exported="true"
-         android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
--        android:label="LÖVE for Android"
-+        android:label="LoveBurgers"
-         android:launchMode="singleTask"
-         android:screenOrientation="landscape"
-         android:resizeableActivity="false"
-```
-
-**Note**: It's normally unnecessary to modify `activity[android:name]` unless you have special needs.
-
-**Then re-deploy.**
+After modifying it as necessary, **re-deploy**.
 
 How to change the icon
 -----
