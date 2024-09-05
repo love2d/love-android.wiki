@@ -8,6 +8,8 @@ Note: You can't install "embed"-suffix APK as-is because it's unsigned.
 How can I start a .love file from my desktop machine?
 -----
 
+**Note: This only works on Android 6 and earlier!**
+
 Say you have the file ```superawesomegame.love``` that you want to test using LÖVE for Android, your Android device is connected to your desktop machine, and you have adb properly installed.
 
 You can copy the game to the device using
